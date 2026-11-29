@@ -25,11 +25,26 @@
     state: directory
     mode: "0755"
   when: lindera_dictionaries_dir | length > 0
-- name: Download lindera dictionary
+- name: Set lindera dictionary command
+  ansible.builtin.set_fact:
+    ## 7.1.0で辞書の操作がlindera dictionaryの下へ移った(旧名は非推奨で、8.0.0で削除予定)
+    lindera_dictionary_command: /usr/local/bin/lindera{{ ' dictionary' if lindera_version[1:] is version('7.1.0', '>=') else '' }}
+- name: List lindera dictionaries
   ansible.builtin.command:
-    cmd: /usr/local/bin/lindera download {{ lindera_dictionary }}
+    cmd: "{{ lindera_dictionary_command }} list"
   ## 辞書の置き場所は環境変数でしか指定できないため、指定があるときだけ渡す
   environment: "{{ {'LINDERA_DICTIONARIES_DIR': lindera_dictionaries_dir} if lindera_dictionaries_dir | length > 0 else {} }}"
-  register: install_lindera_dictionary
-  ## lindera download は取得済みの辞書があると何もせず終了するため、その通知の有無で変更を判定する
-  changed_when: "'is already downloaded' not in install_lindera_dictionary.stderr"
+  register: lindera_dictionary_list
+  changed_when: false
+- name: Set lindera dictionary status
+  ansible.builtin.set_fact:
+    ## 一覧の列はNAME VERSION STATUS DICT。別の版で取得した辞書はSTATUSがokにならない
+    lindera_dictionary_listed: "{{ lindera_dictionary_list.stdout is search('(?m)^' ~ (lindera_dictionary | regex_escape) ~ '\\s') }}"
+    lindera_dictionary_ready: "{{ lindera_dictionary_list.stdout is search('(?m)^' ~ (lindera_dictionary | regex_escape) ~ '\\s+\\S+\\s+ok\\s') }}"
+- name: Download lindera dictionary
+  ansible.builtin.command:
+    ## 使えない状態で残っている辞書(CLIを上げる前に取得したものなど)は、取得し直す
+    cmd: "{{ lindera_dictionary_command }} download {{ lindera_dictionary }}{{ ' --force' if lindera_dictionary_listed else '' }}"
+  environment: "{{ {'LINDERA_DICTIONARIES_DIR': lindera_dictionaries_dir} if lindera_dictionaries_dir | length > 0 else {} }}"
+  changed_when: true
+  when: not lindera_dictionary_ready
