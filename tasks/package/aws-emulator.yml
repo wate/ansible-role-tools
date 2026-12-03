@@ -1,0 +1,24 @@
+---
+- name: Validate AWS Emulator architecture
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['architecture'] in ['x86_64', 'aarch64']
+    fail_msg: "AWS Emulator is supported only for x86_64 and aarch64 architectures"
+- name: Set AWS Emulator package architecture
+  ansible.builtin.set_fact:
+    aws_emulator_arch_type: "{{ arch_type_maps[ansible_facts['architecture']] }}"
+  vars:
+    arch_type_maps:
+      x86_64: amd64
+      aarch64: arm64
+- name: Set latest AWS Emulator package URL
+  ansible.builtin.set_fact:
+    aws_emulator_package_url: "{{ tools_aws_emulator_package_url }}/latest/aws-emulator_{{ aws_emulator_arch_type }}.deb"
+  when: aws_emulator_version == 'latest'
+- name: Set fixed AWS Emulator package URL
+  ansible.builtin.set_fact:
+    aws_emulator_package_url: "{{ tools_aws_emulator_package_url }}/aws-emulator_{{ aws_emulator_version }}-1_{{ aws_emulator_arch_type }}.deb"
+  when: aws_emulator_version != 'latest'
+- name: Install AWS Emulator
+  ansible.builtin.apt:
+    deb: "{{ aws_emulator_package_url }}"

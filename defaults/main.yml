@@ -105,6 +105,8 @@ install_tools:
   - context-mode
   ## https://playwright.dev/agent-cli/installation
   # - playwright-cli
+  ## https://docs.aws.amazon.com/emulator/
+  # - aws-emulator
 
 ## --------------------------
 ## インストールするd2のバージョン
@@ -221,6 +223,11 @@ uv_version: latest
 ## インストールするtgrepのバージョン
 ## --------------------------
 tgrep_version: latest
+
+## --------------------------
+## インストールするAWS Emulatorのバージョン
+## --------------------------
+aws_emulator_version: latest
 
 ## --------------------------
 ## インストールするlinderaのバージョン

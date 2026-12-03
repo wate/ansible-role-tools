@@ -1,0 +1,14 @@
+---
+- name: Check aws-emulator command
+  ansible.builtin.command:
+    cmd: aws-emulator -v
+  register: aws_emulator_version_result
+  changed_when: false
+
+- name: Assert aws-emulator version
+  ansible.builtin.assert:
+    that:
+      - aws_emulator_version_result.rc == 0
+      - "'Version' in aws_emulator_version_result.stdout"
+    fail_msg: "aws-emulator is not installed or does not print version information"
+    success_msg: "aws-emulator is installed and prints version information"
