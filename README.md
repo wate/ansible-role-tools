@@ -22,6 +22,10 @@ Role Variables
 
 インストールするツール
 
+#### `aws_emulator_version`
+
+インストールするAWS Emulatorのバージョン
+
 #### `d2_version`
 
 インストールするd2のバージョン
@@ -187,6 +191,8 @@ linderaの辞書の置き場所
 #### `tools_githubcli_apt_key_download_dest`
 
 #### `tools_githubcli_apt_key_dest`
+
+#### `tools_aws_emulator_package_url`
 
 #### `tools_tbls_repo`
 
