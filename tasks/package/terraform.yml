@@ -1,0 +1,11 @@
+---
+- name: Install terraform (latest)
+  ansible.builtin.apt:
+    name: terraform
+    state: present
+  when: terraform_version == 'latest'
+- name: Install terraform (fixed version)
+  ansible.builtin.apt:
+    name: "terraform={{ terraform_version }}"
+    state: present
+  when: terraform_version != 'latest'

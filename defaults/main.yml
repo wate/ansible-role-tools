@@ -107,6 +107,20 @@ install_tools:
   # - playwright-cli
   ## https://docs.aws.amazon.com/emulator/
   # - aws-emulator
+  ## https://developer.hashicorp.com/terraform/install
+  # - terraform
+  ## https://developer.hashicorp.com/packer/install
+  # - packer
+
+## --------------------------
+## リポジトリを共有するツール
+## リポジトリ名: そのリポジトリを使うツール
+## repository.yml は、ツールが一覧にあるとリポジトリを追加します
+## --------------------------
+tools_repository_tools:
+  hashicorp:
+    - terraform
+    - packer
 
 ## --------------------------
 ## インストールするd2のバージョン
@@ -228,6 +242,16 @@ tgrep_version: latest
 ## インストールするAWS Emulatorのバージョン
 ## --------------------------
 aws_emulator_version: latest
+
+## --------------------------
+## インストールするTerraformのバージョン
+## --------------------------
+terraform_version: latest
+
+## --------------------------
+## インストールするPackerのバージョン
+## --------------------------
+packer_version: latest
 
 ## --------------------------
 ## インストールするlinderaのバージョン

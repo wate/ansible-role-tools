@@ -1,0 +1,11 @@
+---
+- name: Install packer (latest)
+  ansible.builtin.apt:
+    name: packer
+    state: present
+  when: packer_version == 'latest'
+- name: Install packer (fixed version)
+  ansible.builtin.apt:
+    name: "packer={{ packer_version }}"
+    state: present
+  when: packer_version != 'latest'

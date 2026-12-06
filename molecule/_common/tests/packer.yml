@@ -1,0 +1,47 @@
+---
+- name: Check hashicorp source gpg key
+  ansible.builtin.stat:
+    path: /etc/apt/keyrings/hashicorp.gpg.key
+  register: hashicorp_src_gpg_key_result
+- name: Assert hashicorp source gpg key
+  ansible.builtin.assert:
+    that: hashicorp_src_gpg_key_result.stat.exists
+    fail_msg: "hashicorp source gpg key does not exist"
+    success_msg: "hashicorp source gpg key exists"
+- name: Check hashicorp gpg key
+  ansible.builtin.stat:
+    path: /etc/apt/keyrings/hashicorp.gpg
+  register: hashicorp_gpg_key_result
+- name: Assert hashicorp gpg key
+  ansible.builtin.assert:
+    that: hashicorp_gpg_key_result.stat.exists
+    fail_msg: "hashicorp gpg key does not exist"
+    success_msg: "hashicorp gpg key exists"
+- name: Check hashicorp apt repository
+  ansible.builtin.stat:
+    path: /etc/apt/sources.list.d/hashicorp.sources
+  register: hashicorp_repository_result
+- name: Assert hashicorp apt repository
+  ansible.builtin.assert:
+    that: hashicorp_repository_result.stat.exists
+    fail_msg: "hashicorp apt repository does not exist"
+    success_msg: "hashicorp apt repository exists"
+- name: Assert installed packer
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.packages['packer'] is defined
+      - ansible_facts.packages['packer'][0]['origin'] != 'Debian'
+    fail_msg: "packer package is not installed"
+    success_msg: "packer package is installed"
+- name: Check packer version
+  ansible.builtin.command:
+    cmd: packer version
+  register: packer_version_result
+  changed_when: false
+- name: Assert packer version
+  ansible.builtin.assert:
+    that:
+      - packer_version_result.rc == 0
+      - "'Packer v' in packer_version_result.stdout"
+    fail_msg: "packer does not print version information"
+    success_msg: "packer prints version information"

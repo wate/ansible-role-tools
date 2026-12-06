@@ -25,6 +25,12 @@ tools_trivy_apt_key_dest: /etc/apt/keyrings/trivy.gpg
 ## AWS Emulator
 tools_aws_emulator_package_url: https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS
 
+## HashiCorp
+tools_hashicorp_apt_key_url: https://apt.releases.hashicorp.com/gpg
+tools_hashicorp_apt_key_download_dest: /etc/apt/keyrings/hashicorp.gpg.key
+tools_hashicorp_apt_key_dest: /etc/apt/keyrings/hashicorp.gpg
+tools_hashicorp_repository_url: https://apt.releases.hashicorp.com
+
 ## repos
 tools_tbls_repo: k1LoW/tbls
 tools_runn_repo: k1LoW/runn

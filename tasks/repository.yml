@@ -17,5 +17,9 @@
 - name: Add repository task
   ansible.builtin.include_tasks:
     file: "{{ item }}"
-  when: (item | basename)[0:-4] in install_tools
+  when: >-
+    (item | basename)[0:-4] in install_tools
+    or (
+    tools_repository_tools[(item | basename)[0:-4]] | default([]) | intersect(install_tools) | length > 0
+    )
   loop: "{{ lookup('fileglob', 'tasks/repository/*.yml', wantlist=True) }}"

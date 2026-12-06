@@ -86,20 +86,20 @@ tasks:
     cmds:
       - molecule test -s fnt
       - task: notify
-  gitleaks:
-    desc: Run Molecule tests for gitleaks scenario
+  git-flow:
+    desc: Run Molecule tests for git-flow scenario
     cmds:
-      - molecule test -s gitleaks
+      - molecule test -s git-flow
       - task: notify
   github-cli:
     desc: Run Molecule tests for github-cli scenario
     cmds:
       - molecule test -s github-cli
       - task: notify
-  git-flow:
-    desc: Run Molecule tests for git-flow scenario
+  gitleaks:
+    desc: Run Molecule tests for gitleaks scenario
     cmds:
-      - molecule test -s git-flow
+      - molecule test -s gitleaks
       - task: notify
   glow:
     desc: Run Molecule tests for glow scenario
@@ -136,15 +136,15 @@ tasks:
     cmds:
       - molecule test -s lazygit
       - task: notify
-  lnav:
-    desc: Run Molecule tests for lnav scenario
-    cmds:
-      - molecule test -s lnav
-      - task: notify
   lindera:
     desc: Run Molecule tests for lindera scenario
     cmds:
       - molecule test -s lindera
+      - task: notify
+  lnav:
+    desc: Run Molecule tests for lnav scenario
+    cmds:
+      - molecule test -s lnav
       - task: notify
   mecab:
     desc: Run Molecule tests for mecab scenario
@@ -156,20 +156,25 @@ tasks:
     cmds:
       - molecule test -s mermaid-cli
       - task: notify
-  nkf:
-    desc: Run Molecule tests for nkf scenario
-    cmds:
-      - molecule test -s nkf
-      - task: notify
   ni:
     desc: Run Molecule tests for ni scenario
     cmds:
       - molecule test -s ni
       - task: notify
+  nkf:
+    desc: Run Molecule tests for nkf scenario
+    cmds:
+      - molecule test -s nkf
+      - task: notify
   osv-scanner:
     desc: Run Molecule tests for osv-scanner scenario
     cmds:
       - molecule test -s osv-scanner
+      - task: notify
+  packer:
+    desc: Run Molecule tests for packer scenario
+    cmds:
+      - molecule test -s packer
       - task: notify
   pandoc:
     desc: Run Molecule tests for pandoc scenario
@@ -206,20 +211,15 @@ tasks:
     cmds:
       - molecule test -s restic
       - task: notify
-  rtk:
-    desc: Run Molecule tests for rtk scenario
-    cmds:
-      - molecule test -s rtk
-      - task: notify
   ripgrep:
     desc: Run Molecule tests for ripgrep scenario
     cmds:
       - molecule test -s ripgrep
       - task: notify
-  tgrep:
-    desc: Run Molecule tests for tgrep scenario
+  rtk:
+    desc: Run Molecule tests for rtk scenario
     cmds:
-      - molecule test -s tgrep
+      - molecule test -s rtk
       - task: notify
   runn:
     desc: Run Molecule tests for runn scenario
@@ -240,6 +240,16 @@ tasks:
     desc: Run Molecule tests for tbls scenario
     cmds:
       - molecule test -s tbls
+      - task: notify
+  terraform:
+    desc: Run Molecule tests for terraform scenario
+    cmds:
+      - molecule test -s terraform
+      - task: notify
+  tgrep:
+    desc: Run Molecule tests for tgrep scenario
+    cmds:
+      - molecule test -s tgrep
       - task: notify
   the_silver_searcher:
     desc: Run Molecule tests for the_silver_searcher scenario
@@ -297,9 +307,9 @@ tasks:
       - task: eza
       - task: fd
       - task: fnt
-      - task: gitleaks
-      - task: github-cli
       - task: git-flow
+      - task: github-cli
+      - task: gitleaks
       - task: glow
       - task: goaccess
       - task: graphviz
@@ -310,9 +320,10 @@ tasks:
       - task: lnav
       - task: mecab
       - task: mermaid-cli
-      - task: nkf
       - task: ni
+      - task: nkf
       - task: osv-scanner
+      - task: packer
       - task: pandoc
       - task: pict
       - task: plantuml
@@ -320,12 +331,13 @@ tasks:
       - task: poppler-utils
       - task: rclone
       - task: restic
-      - task: rtk
       - task: ripgrep
+      - task: rtk
       - task: runn
       - task: s3fs
       - task: task
       - task: tbls
+      - task: terraform
       - task: tgrep
       - task: the_silver_searcher
       - task: tig
