@@ -256,6 +256,16 @@ tasks:
     cmds:
       - molecule test -s tree
       - task: notify
+  terraform:
+    desc: Run Molecule tests for terraform scenario
+    cmds:
+      - molecule test -s terraform
+      - task: notify
+  packer:
+    desc: Run Molecule tests for packer scenario
+    cmds:
+      - molecule test -s packer
+      - task: notify
   trivy:
     desc: Run Molecule tests for trivy scenario
     cmds:
@@ -330,6 +340,8 @@ tasks:
       - task: the_silver_searcher
       - task: tig
       - task: tree
+      - task: terraform
+      - task: packer
       - task: trivy
       - task: uv
       - task: xmllint

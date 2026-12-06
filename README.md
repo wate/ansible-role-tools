@@ -26,6 +26,20 @@ Role Variables
 
 インストールするAWS Emulatorのバージョン
 
+#### `terraform_version`
+
+インストールするTerraformのバージョン
+
+#### `packer_version`
+
+インストールするPackerのバージョン
+
+#### `tools_repository_tools`
+
+リポジトリを共有するツールの対応  
+リポジトリ名をキーに、そのリポジトリを使うツールを並べます  
+たとえば`hashicorp`は、`terraform`か`packer`が`install_tools`にあると追加されます
+
 #### `d2_version`
 
 インストールするd2のバージョン
