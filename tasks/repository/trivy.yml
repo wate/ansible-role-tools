@@ -17,16 +17,12 @@
 - name: Add trivy repository
   ansible.builtin.deb822_repository:
     name: trivy
-    uris: https://aquasecurity.github.io/trivy-repo/deb
+    uris: https://get.trivy.dev/deb
     suites: generic
     components: main
     signed_by: "{{ tools_trivy_apt_key_dest }}"
     enabled: true
     state: present
-  vars:
-    arch_type_maps:
-      x86_64: amd64
-      aarch64: arm64
   register: apt_repository_result
 - name: Update apt cache
   ansible.builtin.apt:
