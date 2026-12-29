@@ -34,6 +34,10 @@ Role Variables
 
 インストールするPackerのバージョン
 
+#### `subfinder_version`
+
+インストールするSubfinderのバージョン
+
 #### `tools_repository_tools`
 
 リポジトリを共有するツールの対応  
@@ -259,6 +263,8 @@ linderaの辞書の置き場所
 #### `tools_logdy_repo`
 
 #### `tools_rtk_repo`
+
+#### `tools_subfinder_repo`
 
 Example Playbook
 --------------

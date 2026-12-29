@@ -231,6 +231,11 @@ tasks:
     cmds:
       - molecule test -s s3fs
       - task: notify
+  subfinder:
+    desc: Run Molecule tests for subfinder scenario
+    cmds:
+      - molecule test -s subfinder
+      - task: notify
   task:
     desc: Run Molecule tests for task scenario
     cmds:
@@ -335,6 +340,7 @@ tasks:
       - task: rtk
       - task: runn
       - task: s3fs
+      - task: subfinder
       - task: task
       - task: tbls
       - task: terraform
