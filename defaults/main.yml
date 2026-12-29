@@ -111,6 +111,8 @@ install_tools:
   # - terraform
   ## https://developer.hashicorp.com/packer/install
   # - packer
+  ## https://github.com/projectdiscovery/subfinder
+  - subfinder
 
 ## --------------------------
 ## リポジトリを共有するツール
@@ -252,6 +254,11 @@ terraform_version: latest
 ## インストールするPackerのバージョン
 ## --------------------------
 packer_version: latest
+
+## --------------------------
+## インストールするSubfinderのバージョン
+## --------------------------
+subfinder_version: latest
 
 ## --------------------------
 ## インストールするlinderaのバージョン

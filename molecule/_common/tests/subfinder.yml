@@ -1,0 +1,12 @@
+---
+- name: Check subfinder command
+  ansible.builtin.stat:
+    path: /usr/local/bin/subfinder
+  register: subfinder_command_result
+- name: Assert installed subfinder
+  ansible.builtin.assert:
+    that:
+      - subfinder_command_result.stat.exists
+      - subfinder_command_result.stat.executable
+    fail_msg: "subfinder command is not installed or not executable"
+    success_msg: "subfinder command is installed and executable"

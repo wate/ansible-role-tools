@@ -61,3 +61,4 @@ tools_tgrep_repo: microsoft/tgrep
 tools_lindera_repo: lindera/lindera
 tools_uv_repo: astral-sh/uv
 tools_git_flow_repo: gittower/git-flow-next
+tools_subfinder_repo: projectdiscovery/subfinder
